@@ -1,0 +1,37 @@
+StremNX - Arabic subtitle font/shaping experiment
+=================================================
+
+What changed
+------------
+- Requests libass's complex subtitle shaper (`sub-ass-shaper=complex`).
+- Keeps the existing Switch system font for the player's on-screen interface.
+- Uses Noto Naskh Arabic for subtitles if the font file is present.
+- Falls back to the existing Switch system font if the optional font is absent.
+
+Install the font on the Switch
+------------------------------
+1. Obtain the regular static TTF build of Noto Naskh Arabic from the official
+   Noto Arabic project: https://notofonts.github.io/arabic/
+2. Rename the font file to exactly: NotoNaskhArabic.ttf
+3. Copy it to this folder on the Switch SD card:
+   /switch/stremnx/fonts/NotoNaskhArabic.ttf
+   (Create the `fonts` folder if it does not exist.)
+4. Build this source with the project's normal devkitPro/libnx toolchain and
+   install the resulting NRO.
+
+Important limitations
+---------------------
+- This is a source-code experiment, not a prebuilt/tested NRO.
+- It does not add Arabic language discovery in the Stremio subtitle list.
+  That is a separate change to source/stremio.cpp.
+- Arabic shaping depends on the libass/mpv build in the Switch toolchain
+  actually including HarfBuzz support. The source project lists HarfBuzz,
+  but this package cannot verify the installed binary dependencies.
+- If Arabic still appears disconnected or reversed, the next diagnostic is
+  the exact libass/mpv build configuration and runtime log.
+
+Font licensing
+--------------
+Noto Naskh Arabic is distributed under the SIL Open Font License 1.1.
+Keep the OFL license notice with any redistributed font file. See the official
+Noto project page for the current license and font package.

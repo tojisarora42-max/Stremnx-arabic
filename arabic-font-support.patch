@@ -1,0 +1,21 @@
+--- a/source/player.cpp
++++ b/source/player.cpp
+@@
+     setOpt(mpv, "sub-fonts-dir", APP_DIR "/fonts");
+     setOpt(mpv, "osd-fonts-dir", APP_DIR "/fonts");
++    // Force libass to use its complex text shaper for Arabic joining and RTL layout.
++    setOpt(mpv, "sub-ass-shaper", "complex");
+@@
+-    if (!font.empty()) {
+-        setOpt(mpv, "osd-font", font.c_str());
+-        setOpt(mpv, "sub-font", font.c_str());
+-    }
++    if (!font.empty()) setOpt(mpv, "osd-font", font.c_str());
++    const std::string arabicFontPath = APP_DIR "/fonts/NotoNaskhArabic.ttf";
++    if (fileExists(arabicFontPath)) {
++        setOpt(mpv, "sub-font", "Noto Naskh Arabic");
++        logMsg("player: Noto Naskh Arabic subtitle font enabled");
++    } else if (!font.empty()) {
++        setOpt(mpv, "sub-font", font.c_str());
++        logMsg("player: Arabic font not found; using Switch system font");
++    }
